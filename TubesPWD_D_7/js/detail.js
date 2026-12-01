@@ -107,6 +107,98 @@ function buatCarouselGambar(wadah, daftarFoto, namaTempat) {
     mulaiAutoSlide();
 }
 
+function tampilPesanUlasan(teks, tipe) {
+    var wadah = document.getElementById('pesanUlasan');
+    if (!wadah) {
+        return;
+    }
+    kosongkan(wadah);
+    if (!teks) {
+        return;
+    }
+    wadah.appendChild(buatElemen('p', teks, tipe));
+}
+
+function buatTeksBintang(jumlah) {
+    var hasil = '';
+    for (var i = 1; i <= 5; i++) {
+        hasil += (i <= jumlah) ? '\u2605' : '\u2606';
+    }
+    return hasil;
+}
+
+async function muatUlasan(tempatId) {
+    var hasil = await panggilApi('api/ulasan.php?tempat_id=' + encodeURIComponent(tempatId));
+    if (sesiHabis(hasil)) {
+        return;
+    }
+    if (!hasil.sukses) {
+        tampilPesanUlasan(hasil.pesan, 'error');
+        return;
+    }
+
+    var ringkasan = document.getElementById('ringkasanRating');
+    if (hasil.jumlah > 0) {
+        ringkasan.textContent = hasil.rata_rata + ' / 5.0 dari ' + hasil.jumlah + ' ulasan';
+    } else {
+        ringkasan.textContent = 'Belum ada ulasan';
+    }
+
+    var wadah = document.getElementById('daftarUlasan');
+    kosongkan(wadah);
+
+    if (hasil.data.length === 0) {
+        wadah.appendChild(buatElemen('p', 'Belum ada ulasan untuk tempat ini. Jadilah yang pertama memberikan ulasan!', 'ulasan-kosong'));
+        return;
+    }
+
+    for (var i = 0; i < hasil.data.length; i++) {
+        (function (item) {
+            var kartu = buatElemen('div', '', 'ulasan-item');
+
+            var header = buatElemen('div', '', 'ulasan-header');
+            var infoKiri = buatElemen('div', '');
+            infoKiri.appendChild(buatElemen('strong', item.nama_pengulas));
+            infoKiri.appendChild(document.createTextNode(' '));
+            infoKiri.appendChild(buatElemen('span', buatTeksBintang(item.rating), 'ulasan-bintang'));
+            header.appendChild(infoKiri);
+
+            var infoKanan = buatElemen('div', '', 'ulasan-meta');
+            infoKanan.appendChild(buatElemen('span', item.tanggal, 'ulasan-tanggal'));
+
+            if (item.bisa_hapus) {
+                infoKanan.appendChild(document.createTextNode(' '));
+                var btnHapus = buatElemen('button', 'Hapus', 'tombol-teks aksi-hapus');
+                btnHapus.setAttribute('type', 'button');
+                btnHapus.addEventListener('click', function () {
+                    hapusUlasan(item.id, tempatId);
+                });
+                infoKanan.appendChild(btnHapus);
+            }
+
+            header.appendChild(infoKanan);
+            kartu.appendChild(header);
+            kartu.appendChild(buatElemen('p', item.komentar, 'ulasan-teks'));
+
+            wadah.appendChild(kartu);
+        })(hasil.data[i]);
+    }
+}
+
+async function hapusUlasan(ulasanId, tempatId) {
+    if (!window.confirm('Yakin ingin menghapus ulasan ini?')) {
+        return;
+    }
+    var hasil = await panggilApi('api/ulasan.php', { aksi: 'hapus', id: ulasanId });
+    if (sesiHabis(hasil)) {
+        return;
+    }
+    tampilPesanUlasan(hasil.pesan, hasil.sukses ? 'sukses' : 'error');
+    if (hasil.sukses) {
+        await muatUlasan(tempatId);
+    }
+}
+
 document.addEventListener('DOMContentLoaded', async function () {
     var sesi = await siapkanHalaman('privat');
     if (!sesi) {
@@ -154,4 +246,40 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     document.getElementById('kartuDetail').classList.remove('sembunyi');
+    document.getElementById('bagianUlasan').classList.remove('sembunyi');
+
+    document.getElementById('formUlasan').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        var komentar = document.getElementById('komentar').value.trim();
+        var rating = document.getElementById('rating').value;
+
+        if (komentar === '') {
+            tampilPesanUlasan('Komentar ulasan wajib diisi.', 'error');
+            return;
+        }
+        if (komentar.length > 500) {
+            tampilPesanUlasan('Komentar ulasan maksimal 500 karakter.', 'error');
+            return;
+        }
+
+        var hasilKirim = await panggilApi('api/ulasan.php', {
+            aksi: 'tambah',
+            tempat_id: id,
+            rating: rating,
+            komentar: komentar
+        });
+
+        if (sesiHabis(hasilKirim)) {
+            return;
+        }
+
+        tampilPesanUlasan(hasilKirim.pesan, hasilKirim.sukses ? 'sukses' : 'error');
+        if (hasilKirim.sukses) {
+            document.getElementById('formUlasan').reset();
+            await muatUlasan(id);
+        }
+    });
+
+    await muatUlasan(id);
 });

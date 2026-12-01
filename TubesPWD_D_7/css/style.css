@@ -895,3 +895,53 @@ tr:hover td {
     margin-bottom: 6px;
     color: #073829;
 }
+
+/*rating*/
+.ulasan-section {
+    margin-top: 28px;
+}
+
+.ulasan-list {
+    margin-top: 22px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+}
+
+.ulasan-item {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+}
+
+.ulasan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.ulasan-bintang {
+    color: #d97706;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.ulasan-tanggal {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.ulasan-teks {
+    margin: 0;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.ulasan-kosong {
+    color: #64748b;
+    font-style: italic;
+}

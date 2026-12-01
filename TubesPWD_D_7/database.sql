@@ -62,3 +62,15 @@ CREATE TABLE jadwal_masjid (
     keterangan VARCHAR(255) NOT NULL,
     CONSTRAINT fk_masjid_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+-- 5. Fitur Ulasan & Rating Tempat oleh Pengguna
+CREATE TABLE ulasan_tempat (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tempat_id INT NOT NULL,
+    user_id INT NOT NULL,
+    rating TINYINT NOT NULL,
+    komentar VARCHAR(500) NOT NULL,
+    dibuat_pada DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_ulasan_tempat FOREIGN KEY (tempat_id) REFERENCES tempat(id) ON DELETE CASCADE,
+    CONSTRAINT fk_ulasan_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

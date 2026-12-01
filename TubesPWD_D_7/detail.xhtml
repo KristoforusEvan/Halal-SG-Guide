@@ -8,6 +8,9 @@
     <link rel="stylesheet" type="text/css" href="css/style.css?v=16" />
     <script type="text/javascript" src="js/umum.js?v=16"></script>
     <script type="text/javascript" src="js/detail.js?v=16"></script>
+    <link rel="stylesheet" type="text/css" href="css/style.css?v=19" />
+    <script type="text/javascript" src="js/umum.js?v=18"></script>
+    <script type="text/javascript" src="js/detail.js?v=17"></script>
 </head>
 <body>
     <div id="header">
@@ -44,6 +47,32 @@
                 </div>
             </div>
         </div>
+        <div id="bagianUlasan" class="card-form ulasan-section sembunyi">
+         <h3>Ulasan &amp; Rating Pengunjung (<span id="ringkasanRating">Belum ada ulasan</span>)</h3>
+         <div id="pesanUlasan"></div>
+
+         <form id="formUlasan" action="api/ulasan.php" method="post">
+             <div class="form-group">
+                 <label for="rating">Penilaian Anda</label>
+                 <select id="rating" name="rating">
+                     <option value="5">5 Bintang - Sangat Direkomendasikan</option>
+                     <option value="4">4 Bintang - Bagus</option>
+                     <option value="3">3 Bintang - Cukup</option>
+                     <option value="2">2 Bintang - Kurang</option>
+                     <option value="1">1 Bintang - Tidak Direkomendasikan</option>
+                 </select>
+             </div>
+             <div class="form-group">
+                 <label for="komentar">Pengalaman / Ulasan Anda (maksimal 500 karakter)</label>
+                 <textarea id="komentar" name="komentar" rows="3" cols="30"></textarea>
+             </div>
+             <div>
+                 <input type="submit" class="btn" value="Kirim Ulasan" />
+             </div>
+         </form>
+
+         <div id="daftarUlasan" class="ulasan-list"></div>
+     </div>
     </div>
 </body>
 </html>
