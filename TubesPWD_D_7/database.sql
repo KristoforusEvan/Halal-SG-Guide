@@ -82,3 +82,10 @@ CREATE TABLE ulasan_tempat (
     CONSTRAINT fk_ulasan_tempat FOREIGN KEY (tempat_id) REFERENCES tempat(id) ON DELETE CASCADE,
     CONSTRAINT fk_ulasan_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+CREATE TABLE tempat_galeri (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tempat_id INT NOT NULL,
+    foto VARCHAR(100) NOT NULL,
+    CONSTRAINT fk_galeri_tempat FOREIGN KEY (tempat_id) REFERENCES tempat(id) ON DELETE CASCADE
+);
