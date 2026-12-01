@@ -4,6 +4,16 @@ require 'koneksi.php';
 
 $user_id = wajibLogin();
 
+// biar tiap push gak error soale suka error
+$cekUser = mysqli_prepare($conn, 'SELECT id FROM users WHERE id = ?');
+mysqli_stmt_bind_param($cekUser, 'i', $user_id);
+mysqli_stmt_execute($cekUser);
+if (mysqli_num_rows(mysqli_stmt_get_result($cekUser)) !== 1) {
+    $_SESSION = array();
+    session_destroy();
+    gagal('Sesi akun tidak ditemukan. Silakan login kembali.', 401);
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $tempat_id = (isset($_GET['tempat_id']) && is_string($_GET['tempat_id'])) ? trim($_GET['tempat_id']) : '';
     if (!ctype_digit($tempat_id)) {
