@@ -1,12 +1,3 @@
--- phpMyAdmin SQL Dump
--- version 5.2.3
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Generation Time: Dec 02, 2026 at 06:15 AM
--- Server version: 10.11.16-MariaDB
--- PHP Version: 8.5.12
-
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -14,22 +5,6 @@ SET time_zone = "+00:00";
 DROP DATABASE IF EXISTS `db_wisata_halal_sg`;
 CREATE DATABASE `db_wisata_halal_sg` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `db_wisata_halal_sg`;
-
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Database: `db_wisata_halal_sg`
---
-
--- --------------------------------------------------------
-
---
--- Table structure for table `jadwal_masjid`
---
 
 CREATE TABLE `jadwal_masjid` (
   `id` int(11) NOT NULL,
@@ -40,12 +15,6 @@ CREATE TABLE `jadwal_masjid` (
   `keterangan` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- --------------------------------------------------------
-
---
--- Table structure for table `rencana_makanan`
---
-
 CREATE TABLE `rencana_makanan` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
@@ -53,12 +22,6 @@ CREATE TABLE `rencana_makanan` (
   `status_halal` varchar(50) NOT NULL,
   `catatan` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `tempat`
---
 
 CREATE TABLE `tempat` (
   `id` int(11) NOT NULL,
@@ -76,10 +39,6 @@ CREATE TABLE `tempat` (
   `foto` varchar(100) NOT NULL DEFAULT 'bg-singapore.jpg'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `tempat`
---
-
 INSERT INTO `tempat` (`id`, `nama`, `kategori`, `area`, `harga_estimasi`, `lat`, `lng`, `keterangan`, `deskripsi`, `alamat`, `jam_buka`, `status`, `foto`) VALUES
 (1, 'Zam Zam Restaurant', 'kuliner', 'Kampong Glam / Bugis', 'SGD 8 - 18', 1.3025000, 103.8588000, 'Murtabak Rusa & Nasi Briyani', 'Restoran legendaris di kawasan Kampong Glam yang berdiri sejak 1908 dan terkenal dengan hidangan Murtabak, Nasi Briyani, serta Teh Tarik khas India-Muslim.', '697-699 North Bridge Rd, Singapore 198675', 'Setiap hari, 07.00 - 23.00 SGT', 'Sertifikat Halal MUIS', 'zam-zam.jpg'),
 (2, 'Hajah Maimunah', 'kuliner', 'Kampong Glam / Jalan Pisang', 'SGD 10 - 20', 1.3029000, 103.8576000, 'Nasi Padang & Tahu Telur', 'Rumah makan Nasi Padang dan masakan Melayu tradisional peraih penghargaan Michelin Bib Gourmand dengan puluhan pilihan lauk autentik.', '11 & 15 Jalan Pisang, Singapore 199078', 'Senin - Sabtu, 07.00 - 20.00 SGT', 'Sertifikat Halal MUIS', 'hajah-maimunah.jpg'),
@@ -89,7 +48,7 @@ INSERT INTO `tempat` (`id`, `nama`, `kategori`, `area`, `harga_estimasi`, `lat`,
 (6, 'Masjid Jamae (Chulia)', 'masjid', 'Chinatown', 'Gratis', 1.2834000, 103.8453000, 'Masjid bersejarah di tengah Chinatown', 'Salah satu masjid tertua di Singapura (dibangun tahun 1826) dengan arsitektur eklektik unik di tengah kawasan Chinatown.', '218 South Bridge Road, Singapore 058767', 'Setiap hari, 05.30 - 21.30 SGT', 'Masjid', 'masjid-jamae.jpg'),
 (7, 'Merlion Park & Marina Bay', 'wisata', 'Marina Bay', 'Gratis', 1.2868000, 103.8545000, 'Ikon utama wisata Singapura ramah Muslim', 'Kawasan ikonik tepi teluk dengan patung Merlion dan panorama Marina Bay Sands yang ramah wisatawan Muslim.', '1 Fullerton Rd, Singapore 049213', '24 Jam', 'Destinasi Wisata', 'bg-singapore.jpg'),
 (8, 'The Dim Sum Place', 'kuliner', 'Kampong Glam / Bugis', 'SGD 15 - 30', 1.3032000, 103.8594000, 'Dim Sum Halal & Bebek Peking', 'Restoran dim sum bersertifikat halal MUIS di kawasan Kampong Glam yang menyajikan beragam pilihan dim sum kukus, goreng, serta bebek panggang khas Kanton.', '791 North Bridge Rd, Singapore 198759', 'Setiap hari, 11.00 - 23.00 SGT', 'Sertifikat Halal MUIS', 'dimsums.jpg'),
-(9, 'Ayam Penyet President', 'kuliner', 'Orchard Road', 'SGD 8 - 15', 1.3044000, 103.833900, 'Ayam Penyet & Masakan Khas Nusantara', 'Restoran populer di pusat perbelanjaan Orchard Road yang menyajikan hidangan autentik Indonesia bersertifikat halal MUIS seperti ayam penyet, gurame bakar, dan gado-gado.', '304 Orchard Rd, #03-36 Lucky Plaza, Singapore 238863', 'Setiap hari, 10.30 - 21.30 SGT', 'Sertifikat Halal MUIS', 'PXL_20220323_042243545.JPG'),
+(9, 'Ayam Penyet President', 'kuliner', 'Orchard Road', 'SGD 8 - 15', 1.3044000, 103.8339000, 'Ayam Penyet & Masakan Khas Nusantara', 'Restoran populer di pusat perbelanjaan Orchard Road yang menyajikan hidangan autentik Indonesia bersertifikat halal MUIS seperti ayam penyet, gurame bakar, dan gado-gado.', '304 Orchard Rd, #03-36 Lucky Plaza, Singapore 238863', 'Setiap hari, 10.30 - 21.30 SGT', 'Sertifikat Halal MUIS', 'PXL_20220323_042243545.JPG'),
 (10, 'Lau Pa Sat (Satay Street)', 'kuliner', 'Marina Bay / Downtown', 'SGD 10 - 25', 1.2806000, 103.8504000, 'Sate Halal & Kuliner Malam Ikonik', 'Pusat kuliner bersejarah di jantung distrik finansial Singapura yang terkenal dengan deretan gerai sate bersertifikat halal di area terbuka setiap malam hari.', '18 Raffles Quay, Singapore 048582', 'Setiap hari, 24 Jam (Satay Street mulai 19.00 SGT)', 'Tersedia Gerai Halal MUIS', 'lau-pa-sat-singapore-1.webp'),
 (11, 'Masjid Abdul Gafoor', 'masjid', 'Little India / Rochor', 'Gratis', 1.3050000, 103.8539000, 'Masjid bersejarah berarsitektur unik di Little India', 'Monumen nasional Singapura yang dibangun pada tahun 1907 dengan perpaduan arsitektur Saracenic dan Neoklasik serta kaligrafi Arab pada bagian fasadnya.', '41 Dunlop St, Singapore 209369', 'Setiap hari, 05.30 - 21.30 SGT', 'Masjid', 'masjid-abdul.jpg'),
 (12, 'Masjid Hajjah Fatimah', 'masjid', 'Beach Road / Bugis', 'Gratis', 1.3033000, 103.8639000, 'Masjid bersejarah dengan menara miring ikonik', 'Masjid warisan budaya yang dibangun pada tahun 1846 dengan ciri khas menara utama bergaya Eropa yang sedikit miring serta ruang sholat yang sejuk dan tenang.', '4001 Beach Rd, Singapore 199584', 'Setiap hari, 05.30 - 21.30 SGT', 'Masjid', 'masjid_fatimah.jpg'),
@@ -121,11 +80,6 @@ INSERT INTO `tempat` (`id`, `nama`, `kategori`, `area`, `harga_estimasi`, `lat`,
 (38, 'Singapore Zoo', 'wisata', 'Mandai / Singapore Utara', 'SGD 38 - 49', 1.4043000, 103.7930000, 'Kebun binatang kelas dunia dengan restoran halal & surau', 'Taman satwa konsep terbuka di kawasan Mandai yang menyediakan fasilitas ruang sholat (surau) di area pintu masuk serta pilihan restoran bersertifikat halal MUIS.', '80 Mandai Lake Rd, Singapore 729826', 'Setiap hari, 08.30 - 18.00 SGT', 'Destinasi Wisata', 'singapore-zoo.jpg'),
 (39, 'Zuzu Turkish & Mediterranean Restaurant', 'kuliner', 'Kampong Glam / Bugis', 'SGD 18 - 38', 1.3015000, 103.8593000, 'Kebab & masakan autentik Turki halal di Bussorah St', 'Restoran halal bergaya Turki dan Mediterania di kawasan Kampong Glam yang menyajikan beragam pilihan kebab panggang, mezze, roti pide, dan teh apel khas Turki.', '56 Bussorah St, Singapore 199472', 'Setiap hari, 11.30 - 23.00 SGT', 'Halal', 'zuzu-turkish.jpg'),
 (40, 'Asian Civilisations Museum', 'wisata', 'City Hall / Civic District', 'Gratis - SGD 25', 1.2875000, 103.8514000, 'Museum peradaban Asia dengan galeri Seni Islam', 'Museum nasional di tepi Singapore River yang menampilkan koleksi warisan budaya Asia termasuk galeri khusus Seni Islam (Islamic Art) dan dekat dengan fasilitas musholla.', '1 Empress Pl, Singapore 179555', 'Setiap hari, 10.00 - 19.00 SGT', 'Destinasi Wisata', 'asian-civilisations-museum.jpg');
--- --------------------------------------------------------
-
---
--- Table structure for table `tempat_galeri`
---
 
 CREATE TABLE `tempat_galeri` (
   `id` int(11) NOT NULL,
@@ -133,19 +87,9 @@ CREATE TABLE `tempat_galeri` (
   `foto` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `tempat_galeri`
---
-
 INSERT INTO `tempat_galeri` (`id`, `tempat_id`, `foto`) VALUES
 (1, 15, 'galeri_15_1796187588_0_56.jpg'),
 (2, 15, 'galeri_15_1796187757_0_70.jpg');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `ulasan_tempat`
---
 
 CREATE TABLE `ulasan_tempat` (
   `id` int(11) NOT NULL,
@@ -155,12 +99,6 @@ CREATE TABLE `ulasan_tempat` (
   `komentar` varchar(500) NOT NULL,
   `dibuat_pada` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `users`
---
 
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
@@ -173,131 +111,64 @@ CREATE TABLE `users` (
   `role` enum('admin','user') NOT NULL DEFAULT 'user'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `users`
---
-
 INSERT INTO `users` (`id`, `username`, `email`, `password`, `nama`, `asal_kota`, `foto_profil`, `role`) VALUES
 (1, 'admin_halalsg', 'admin@halalsg.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator Halal SG', 'Singapura', NULL, 'admin');
 
---
--- Indexes for dumped tables
---
-
---
--- Indexes for table `jadwal_masjid`
---
 ALTER TABLE `jadwal_masjid`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_masjid_user` (`user_id`);
 
---
--- Indexes for table `rencana_makanan`
---
 ALTER TABLE `rencana_makanan`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_makanan_user` (`user_id`);
 
---
--- Indexes for table `tempat`
---
 ALTER TABLE `tempat`
   ADD PRIMARY KEY (`id`);
 
---
--- Indexes for table `tempat_galeri`
---
 ALTER TABLE `tempat_galeri`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_galeri_tempat` (`tempat_id`);
 
---
--- Indexes for table `ulasan_tempat`
---
 ALTER TABLE `ulasan_tempat`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `unik_ulasan_user_tempat` (`tempat_id`, `user_id`),
   ADD KEY `fk_ulasan_tempat` (`tempat_id`),
   ADD KEY `fk_ulasan_user` (`user_id`);
 
---
--- Indexes for table `users`
---
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `username` (`username`),
   ADD UNIQUE KEY `email` (`email`);
 
---
--- AUTO_INCREMENT for dumped tables
---
-
---
--- AUTO_INCREMENT for table `jadwal_masjid`
---
 ALTER TABLE `jadwal_masjid`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
---
--- AUTO_INCREMENT for table `rencana_makanan`
---
 ALTER TABLE `rencana_makanan`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
---
--- AUTO_INCREMENT for table `tempat`
---
 ALTER TABLE `tempat`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
---
--- AUTO_INCREMENT for table `tempat_galeri`
---
 ALTER TABLE `tempat_galeri`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
---
--- AUTO_INCREMENT for table `ulasan_tempat`
---
 ALTER TABLE `ulasan_tempat`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
---
--- AUTO_INCREMENT for table `users`
---
 ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
---
--- Constraints for dumped tables
---
-
---
--- Constraints for table `jadwal_masjid`
---
 ALTER TABLE `jadwal_masjid`
   ADD CONSTRAINT `fk_masjid_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
---
--- Constraints for table `rencana_makanan`
---
 ALTER TABLE `rencana_makanan`
   ADD CONSTRAINT `fk_makanan_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
---
--- Constraints for table `tempat_galeri`
---
 ALTER TABLE `tempat_galeri`
   ADD CONSTRAINT `fk_galeri_tempat` FOREIGN KEY (`tempat_id`) REFERENCES `tempat` (`id`) ON DELETE CASCADE;
 
---
--- Constraints for table `ulasan_tempat`
---
 ALTER TABLE `ulasan_tempat`
   ADD CONSTRAINT `fk_ulasan_tempat` FOREIGN KEY (`tempat_id`) REFERENCES `tempat` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_ulasan_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
-COMMIT;
 
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+COMMIT;
