@@ -21,7 +21,12 @@ async function panggilApi(url, data) {
     try {
         hasil = await respons.json();
     } catch (e) {
-        hasil = { sukses: false, pesan: 'Balasan server tidak valid (bukan JSON). Cek file PHP di folder api/.' };
+        hasil = {
+            sukses: false,
+            pesan: 'Balasan server tidak valid (bukan JSON). Cek file PHP di folder api/.',
+            kode: respons.status
+        };
+        return hasil;
     }
     hasil.kode = respons.status;
     if (hasil.detail) {
