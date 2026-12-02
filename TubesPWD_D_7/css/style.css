@@ -12,7 +12,6 @@ body {
     color: #1f2d27;
 }
 
-/* ================= HALAMAN LOGIN & REGISTER (SPLIT CARD + FOTO) ================= */
 .auth-wrapper {
     display: flex;
     justify-content: center;
@@ -216,7 +215,6 @@ body {
     text-decoration: underline;
 }
 
-/* ================= HALAMAN UTAMA / DASHBOARD ================= */
 #header {
     background: linear-gradient(135deg, rgba(11, 94, 66, 0.92) 0%, rgba(6, 59, 41, 0.95) 100%),
         url('../img/bg-singapore.jpg') center/cover no-repeat;
@@ -238,7 +236,6 @@ body {
     color: #f9e28c;
 }
 
-/* NAVBAR STICKY: Tetap di atas dan tidak tenggelam saat di-scroll */
 #nav {
     position: sticky;
     top: 0;
@@ -415,7 +412,6 @@ tr:hover td {
     font-weight: 600;
 }
 
-/* ===== HOMEPAGE: KARTU TEMPAT ===== */
 .grid-tempat {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -498,7 +494,6 @@ tr:hover td {
     color: #b88e14;
 }
 
-/* ===== TAMBAHAN UTILITAS ===== */
 .sembunyi {
     display: none;
 }
@@ -540,7 +535,6 @@ tr:hover td {
     margin: 0 0 14px 0;
 }
 
-/* ===== HALAMAN DETAIL TEMPAT ===== */
 .detail-card {
     border: 1px solid #d5e5dc;
     border-radius: 12px;
@@ -604,7 +598,6 @@ tr:hover td {
     margin-left: 0;
 }
 
-/* ===== GEOLOCATION BAR, STATUS KETERSEDIAAN & FOTO PROFIL ===== */
 .lokasi-bar {
     margin-top: 18px;
     padding-top: 16px;
@@ -665,7 +658,6 @@ tr:hover td {
     background-color: #e6f2ec;
 }
 
-/* ===== SCROLL PROGRESS BAR (INDIKATOR SCROLL ATAS) ===== */
 .scroll-progress-wrap {
     position: fixed;
     top: 0;
@@ -684,7 +676,6 @@ tr:hover td {
     transition: width 0.08s linear;
 }
 
-/* ===== FOOTER MINIMALIS MODERN ===== */
 .footer-modern {
     background-color: #073829;
     color: #e6f2ec;
@@ -787,7 +778,6 @@ tr:hover td {
     }
 }
 
-/* ===== CAROUSEL GAMBAR DETAIL ===== */
 .carousel-wrap {
     position: relative;
     width: 100%;
@@ -885,7 +875,6 @@ tr:hover td {
     border-radius: 999px;
 }
 
-/* ===== AVATAR PROFIL PENGGUNA ===== */
 .profil-avatar-box {
     display: flex;
     align-items: center;
@@ -911,7 +900,6 @@ tr:hover td {
     color: #073829;
 }
 
-/* ===== ULASAN & RATING ===== */
 .ulasan-section {
     margin-top: 28px;
 }
@@ -961,7 +949,6 @@ tr:hover td {
     font-style: italic;
 }
 
-/* ===== GALERI SLIDE DI DASHBOARD ADMIN ===== */
 .galeri-admin-list {
     display: flex;
     flex-wrap: wrap;
@@ -987,7 +974,6 @@ tr:hover td {
     margin-bottom: 6px;
 }
 
-/* ===== RESPONSIF LAYAR MOBILE (LOGIN / REGISTER) ===== */
 @media (max-width: 768px) {
     .auth-card {
         flex-direction: column;
