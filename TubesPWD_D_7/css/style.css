@@ -531,8 +531,10 @@ tr:hover td {
     background-color: #ffffff;
 }
 
+/* Ubah height: 280px menjadi height: auto agar judul tidak tertimpa foto */
 .detail-banner {
-    height: 280px;
+    height: auto;
+    min-height: 280px;
     background-color: #d8ecdf;
 }
 
@@ -771,11 +773,11 @@ tr:hover td {
 
 
 
-/* ===== CAROUSEL / SLIDER GAMBAR DETAIL TEMPAT ===== */
+/* Naikkan tinggi dari 360px ke 480px agar foto landscape 16:9 & 3:2 tidak terpotong ekstrem */
 .carousel-wrap {
     position: relative;
     width: 100%;
-    height: 360px;
+    height: 480px;
     overflow: hidden;
     background-color: #073829;
 }
