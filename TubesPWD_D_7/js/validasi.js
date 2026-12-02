@@ -1,7 +1,8 @@
-var POLA_NAMA = /^[a-zA-Z ]+$/;
+var POLA_NAMA = /^[a-zA-Z .'-]+$/;
 var POLA_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 var POLA_USERNAME = /^[a-zA-Z0-9_]{3,30}$/;
 var MIN_PASSWORD = 8;
+var MAX_ASAL_KOTA = 100;
 
 function nilai(id) {
     var el = document.getElementById(id);
@@ -65,6 +66,7 @@ function fn_ValProfil() {
     var username = nilai('username').trim();
     var email = nilai('email').trim().toLowerCase();
     var nama = nilai('nama').trim();
+    var asalKota = nilai('asal_kota').trim();
 
     if (username === '') {
         daftarError.push('Username wajib diisi.');
@@ -79,7 +81,11 @@ function fn_ValProfil() {
     }
 
     if (nama !== '' && !POLA_NAMA.test(nama)) {
-        daftarError.push('Nama lengkap hanya boleh berisi huruf dan spasi.');
+        daftarError.push('Nama lengkap hanya boleh berisi huruf, spasi, titik, apostrof, atau tanda hubung.');
+    }
+
+    if (asalKota.length > MAX_ASAL_KOTA) {
+        daftarError.push('Asal kota maksimal ' + MAX_ASAL_KOTA + ' karakter.');
     }
     return daftarError;
 }
