@@ -6,14 +6,17 @@ ini_set('display_errors', '0');
 session_set_cookie_params(array('httponly' => true, 'samesite' => 'Lax'));
 session_start();
 
-set_exception_handler(function ($e) {
+function tanganiException($e)
+{
     error_log('[Halal SG Guide] ' . $e->getMessage());
     $hasil = array('sukses' => false, 'pesan' => 'Terjadi kesalahan pada server.');
     if (MODE_DEBUG) {
         $hasil['detail'] = $e->getMessage();
     }
     kirimJson($hasil, 500);
-});
+}
+
+set_exception_handler('tanganiException');
 
 function kirimJson($data, $kode = 200)
 {
@@ -87,8 +90,8 @@ function validasiNama($nama)
     if ($nama === '') {
         return '';
     }
-    if (!preg_match('/^[a-zA-Z ]+$/', $nama)) {
-        return 'Nama lengkap hanya boleh berisi huruf dan spasi.';
+    if (!preg_match("/^[a-zA-Z .'-]+$/", $nama)) {
+        return 'Nama lengkap hanya boleh berisi huruf, spasi, titik, apostrof, atau tanda hubung.';
     }
     if (panjangTeks($nama) > 100) {
         return 'Nama lengkap maksimal 100 karakter.';

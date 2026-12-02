@@ -503,6 +503,10 @@ tr:hover td {
     display: none;
 }
 
+.judul-bagian-bawah {
+    margin-top: 40px;
+}
+
 .tombol-teks {
     background: none;
     border: none;
