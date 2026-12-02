@@ -22,37 +22,6 @@ function hitungJarakKm(lat1, lon1, lat2, lon2) {
     return R * c;
 }
 
-function cocokFilterHalal(item, mode) {
-    if (!mode) {
-        return true;
-    }
-    var status = String(item.status || '').toLowerCase();
-    var kategori = String(item.kategori || '').toLowerCase();
-    var gabungan = status + ' ' + String(item.keterangan || '').toLowerCase() + ' ' + String(item.deskripsi || '').toLowerCase();
-
-    if (mode === 'muis') {
-        return status.indexOf('muis') !== -1;
-    }
-    if (mode === 'muslim_owned') {
-        return status.indexOf('muslim-owned') !== -1 || status.indexOf('pemilik muslim') !== -1;
-    }
-    if (mode === 'masjid_sholat') {
-        return kategori === 'masjid' || gabungan.indexOf('sholat') !== -1 || gabungan.indexOf('musholla') !== -1 || gabungan.indexOf('surau') !== -1;
-    }
-    return true;
-}
-
-function saringDaftar(daftar) {
-    var elFilter = document.getElementById('filterHalal');
-    var mode = elFilter ? elFilter.value : '';
-    if (!mode) {
-        return daftar;
-    }
-    return daftar.filter(function (item) {
-        return cocokFilterHalal(item, mode);
-    });
-}
-
 function urutkanBerdasarkanJarak(daftar) {
     var salinan = [];
     for (var i = 0; i < daftar.length; i++) {
@@ -91,15 +60,7 @@ function tampilKartu(daftar) {
     var grid = document.getElementById('gridTempat');
     kosongkan(grid);
 
-    var hasilFilter = saringDaftar(daftar);
-    document.getElementById('jumlah').textContent = hasilFilter.length;
-    if (hasilFilter.length === 0) {
-        tampilPesan('Tidak ada tempat yang cocok. Coba kata kunci atau filter lain.', 'error');
-    } else {
-        tampilPesan('');
-    }
-
-    var daftarTampil = urutkanBerdasarkanJarak(hasilFilter);
+    var daftarTampil = urutkanBerdasarkanJarak(daftar);
 
     for (var i = 0; i < daftarTampil.length; i++) {
         (function (t) {
@@ -194,7 +155,14 @@ async function cariTempat() {
     }
 
     daftarTempatSaatIni = hasil.data;
+    document.getElementById('jumlah').textContent = hasil.jumlah;
     tampilKartu(daftarTempatSaatIni);
+
+    if (hasil.jumlah === 0) {
+        tampilPesan('Tidak ada tempat yang cocok. Coba kata kunci lain.', 'error');
+    } else {
+        tampilPesan('');
+    }
 }
 
 document.addEventListener('DOMContentLoaded', async function () {
@@ -211,13 +179,6 @@ document.addEventListener('DOMContentLoaded', async function () {
         e.preventDefault();
         cariTempat();
     });
-
-    var selectHalal = document.getElementById('filterHalal');
-    if (selectHalal) {
-        selectHalal.addEventListener('change', function () {
-            tampilKartu(daftarTempatSaatIni);
-        });
-    }
 
     document.getElementById('btnLokasiGps').addEventListener('click', deteksiLokasiGps);
 

@@ -16,11 +16,14 @@
         <p>Cari destinasi wisata, kuliner halal, dan masjid terdekat selama liburan di Singapura</p>
     </div>
 
+    <!-- Navbar Sticky diisi oleh JavaScript (umum.js) sesuai status login -->
     <div id="nav"></div>
 
     <div class="container">
+        <!-- Sapaan muncul kalau sudah login -->
         <p id="sapaan"></p>
 
+        <!-- Form pencarian, filter kategori/harga, dan deteksi jarak Geolocation -->
         <div class="card-form">
             <form id="formCari" action="index.xhtml" method="get">
                 <div class="form-group">
@@ -42,15 +45,6 @@
                         <option value="">Semua Biaya</option>
                         <option value="gratis">Gratis</option>
                         <option value="berbayar">Berbayar (SGD)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="filterHalal">Filter Halal &amp; Fasilitas Sholat</label>
-                    <select id="filterHalal" name="filterHalal">
-                        <option value="">Semua Status</option>
-                        <option value="muis">Sertifikat Halal MUIS</option>
-                        <option value="muslim_owned">Muslim-Owned</option>
-                        <option value="masjid_sholat">Masjid &amp; Fasilitas Sholat</option>
                     </select>
                 </div>
                 <div><input type="submit" class="btn" value="Cari Tempat" /></div>
@@ -77,6 +71,7 @@
 
         <div id="pesan"></div>
 
+        <!-- Kartu tempat digambar oleh index.js -->
         <div id="gridTempat" class="grid-tempat"></div>
     </div>
 </body>
