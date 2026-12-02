@@ -119,6 +119,11 @@ document.addEventListener('DOMContentLoaded', async function () {
             return;
         }
 
+        var tombolSubmit = document.getElementById('tombolSimpan');
+        if (tombolSubmit) {
+            tombolSubmit.disabled = true;
+        }
+
         var hasil = await panggilApi('api/makanan.php', {
             aksi: 'simpan',
             id: document.getElementById('id_edit').value,
@@ -126,6 +131,11 @@ document.addEventListener('DOMContentLoaded', async function () {
             status_halal: document.getElementById('status_halal').value,
             catatan: document.getElementById('catatan').value.trim()
         });
+
+        if (tombolSubmit) {
+            tombolSubmit.disabled = false;
+        }
+
         if (sesiHabis(hasil)) {
             return;
         }

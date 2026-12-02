@@ -4,7 +4,6 @@ require 'koneksi.php';
 
 $user_id = wajibLogin();
 
-// Pilihan yang valid untuk dropdown waktu sholat (dicek juga di server)
 $daftarWaktu = array('Dzuhur & Ashar (Jamak)', 'Maghrib & Isya (Jamak)', 'Sholat Jumat', 'Subuh');
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
@@ -44,7 +43,7 @@ if ($aksi === 'simpan') {
     if ($nama_masjid === '' || $waktu_sholat === '') {
         gagal('Harap lengkapi nama masjid dan waktu sholat.');
     }
-    if (strlen($nama_masjid) > 100) {
+    if (panjangTeks($nama_masjid) > 100) {
         gagal('Nama masjid maksimal 100 karakter.');
     }
     if (!in_array($waktu_sholat, $daftarWaktu, true)) {

@@ -125,11 +125,15 @@ function fn_ValKonten() {
     if (harga === '') {
         daftarError.push('Estimasi biaya wajib diisi (tulis "Gratis" jika tidak berbayar).');
     }
-    if (lat !== '' && isNaN(Number(lat))) {
-        daftarError.push('Koordinat Latitude harus berupa angka desimal (contoh: 1.3023).');
-    }
-    if (lng !== '' && isNaN(Number(lng))) {
-        daftarError.push('Koordinat Longitude harus berupa angka desimal (contoh: 103.8589).');
+    if ((lat !== '' && lng === '') || (lat === '' && lng !== '')) {
+        daftarError.push('Koordinat Latitude dan Longitude harus diisi keduanya atau dikosongkan keduanya.');
+    } else {
+        if (lat !== '' && (isNaN(Number(lat)) || Number(lat) < -90 || Number(lat) > 90)) {
+            daftarError.push('Koordinat Latitude harus angka desimal antara -90 sampai 90.');
+        }
+        if (lng !== '' && (isNaN(Number(lng)) || Number(lng) < -180 || Number(lng) > 180)) {
+            daftarError.push('Koordinat Longitude harus angka desimal antara -180 sampai 180.');
+        }
     }
     if (status === '') {
         daftarError.push('Badge status wajib diisi.');

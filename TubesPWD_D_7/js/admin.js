@@ -58,6 +58,54 @@ function gambarTabelKonten() {
     document.getElementById('jumlahKonten').textContent = daftarKonten.length;
 }
 
+async function muatGaleriAdmin(tempatId) {
+    var wadah = document.getElementById('daftarGaleriEdit');
+    if (!wadah) {
+        return;
+    }
+    kosongkan(wadah);
+    wadah.classList.add('sembunyi');
+
+    var hasil = await panggilApi('api/tempat.php?id=' + encodeURIComponent(tempatId));
+    if (!hasil.sukses || !hasil.data || !Array.isArray(hasil.data.galeri_detail) || hasil.data.galeri_detail.length === 0) {
+        return;
+    }
+
+    var daftarGal = hasil.data.galeri_detail;
+    for (var i = 0; i < daftarGal.length; i++) {
+        (function (item) {
+            var kartu = buatElemen('div', '', 'galeri-admin-item');
+            var img = document.createElement('img');
+            img.setAttribute('src', 'img/' + item.foto);
+            img.setAttribute('alt', 'Foto Galeri');
+            img.onerror = function () {
+                this.onerror = null;
+                this.setAttribute('src', 'img/bg-singapore.jpg');
+            };
+            kartu.appendChild(img);
+
+            var btnHapus = buatElemen('button', 'Hapus Slide', 'tombol-teks aksi-hapus');
+            btnHapus.setAttribute('type', 'button');
+            btnHapus.addEventListener('click', async function () {
+                if (!window.confirm('Hapus foto slide galeri ini?')) {
+                    return;
+                }
+                var resHapus = await panggilApi('api/tempat.php', { aksi: 'hapus_galeri', id: item.id });
+                if (sesiHabis(resHapus)) {
+                    return;
+                }
+                tampilPesan(resHapus.pesan, resHapus.sukses ? 'sukses' : 'error');
+                if (resHapus.sukses) {
+                    await muatGaleriAdmin(tempatId);
+                }
+            });
+            kartu.appendChild(btnHapus);
+            wadah.appendChild(kartu);
+        })(daftarGal[i]);
+    }
+    wadah.classList.remove('sembunyi');
+}
+
 function mulaiEditKonten(row) {
     document.getElementById('id_konten').value = row.id;
     document.getElementById('nama').value = row.nama;
@@ -80,6 +128,7 @@ function mulaiEditKonten(row) {
     document.getElementById('tombolBatalKonten').classList.remove('sembunyi');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     tampilPesan('');
+    muatGaleriAdmin(row.id);
 }
 
 function selesaiEditKonten() {
@@ -90,6 +139,12 @@ function selesaiEditKonten() {
     document.getElementById('judulFormKonten').textContent = 'Tambah Konten Tempat (Homepage)';
     document.getElementById('tombolSimpanKonten').value = 'Simpan Konten';
     document.getElementById('tombolBatalKonten').classList.add('sembunyi');
+
+    var wadahGaleri = document.getElementById('daftarGaleriEdit');
+    if (wadahGaleri) {
+        kosongkan(wadahGaleri);
+        wadahGaleri.classList.add('sembunyi');
+    }
 }
 
 async function hapusKonten(row) {
@@ -181,6 +236,11 @@ document.addEventListener('DOMContentLoaded', async function () {
             return;
         }
 
+        var tombolSubmit = document.getElementById('tombolSimpanKonten');
+        if (tombolSubmit) {
+            tombolSubmit.disabled = true;
+        }
+
         var formData = new FormData();
         formData.append('aksi', 'simpan');
         formData.append('id', document.getElementById('id_konten').value);
@@ -209,6 +269,10 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
 
         var hasil = await panggilApi('api/tempat.php', formData);
+
+        if (tombolSubmit) {
+            tombolSubmit.disabled = false;
+        }
 
         if (sesiHabis(hasil)) {
             return;

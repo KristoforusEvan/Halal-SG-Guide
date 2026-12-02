@@ -116,12 +116,22 @@ document.addEventListener('DOMContentLoaded', async function () {
             return;
         }
 
+        var tombolSubmit = document.getElementById('tombolSimpan');
+        if (tombolSubmit) {
+            tombolSubmit.disabled = true;
+        }
+
         var hasil = await panggilApi('api/masjid.php', {
             aksi: 'simpan',
             id: document.getElementById('id_edit').value,
             nama_masjid: document.getElementById('nama_masjid').value.trim(),
             waktu_sholat: document.getElementById('waktu_sholat').value
         });
+
+        if (tombolSubmit) {
+            tombolSubmit.disabled = false;
+        }
+
         if (sesiHabis(hasil)) {
             return;
         }

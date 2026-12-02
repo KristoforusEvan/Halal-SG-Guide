@@ -192,6 +192,7 @@ ALTER TABLE `tempat_galeri`
 --
 ALTER TABLE `ulasan_tempat`
   ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unik_ulasan_user_tempat` (`tempat_id`, `user_id`),
   ADD KEY `fk_ulasan_tempat` (`tempat_id`),
   ADD KEY `fk_ulasan_user` (`user_id`);
 

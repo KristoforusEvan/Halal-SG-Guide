@@ -4,7 +4,6 @@ require 'koneksi.php';
 
 $user_id = wajibLogin();
 
-// biar tiap push gak error soale suka error
 $cekUser = mysqli_prepare($conn, 'SELECT id FROM users WHERE id = ?');
 mysqli_stmt_bind_param($cekUser, 'i', $user_id);
 mysqli_stmt_execute($cekUser);
@@ -103,7 +102,7 @@ if ($aksi === 'tambah') {
     if ($komentar === '') {
         gagal('Komentar ulasan wajib diisi.');
     }
-    if (strlen($komentar) > 500) {
+    if (panjangTeks($komentar) > 500) {
         gagal('Komentar ulasan maksimal 500 karakter.');
     }
 
@@ -117,9 +116,23 @@ if ($aksi === 'tambah') {
         gagal('Tempat tidak ditemukan.', 404);
     }
 
-    $ins = mysqli_prepare($conn, 'INSERT INTO ulasan_tempat (tempat_id, user_id, rating, komentar) VALUES (?, ?, ?, ?)');
-    mysqli_stmt_bind_param($ins, 'iiis', $idTempat, $user_id, $nilaiRating, $komentar);
-    mysqli_stmt_execute($ins);
+    $cekDuplikat = mysqli_prepare($conn, 'SELECT id FROM ulasan_tempat WHERE tempat_id = ? AND user_id = ?');
+    mysqli_stmt_bind_param($cekDuplikat, 'ii', $idTempat, $user_id);
+    mysqli_stmt_execute($cekDuplikat);
+    if (mysqli_num_rows(mysqli_stmt_get_result($cekDuplikat)) > 0) {
+        gagal('Anda sudah memberikan ulasan untuk tempat ini. Hapus ulasan sebelumnya jika ingin menulis ulang.');
+    }
+
+    try {
+        $ins = mysqli_prepare($conn, 'INSERT INTO ulasan_tempat (tempat_id, user_id, rating, komentar) VALUES (?, ?, ?, ?)');
+        mysqli_stmt_bind_param($ins, 'iiis', $idTempat, $user_id, $nilaiRating, $komentar);
+        mysqli_stmt_execute($ins);
+    } catch (mysqli_sql_exception $e) {
+        if ($e->getCode() === 1062) {
+            gagal('Anda sudah memberikan ulasan untuk tempat ini.');
+        }
+        throw $e;
+    }
 
     berhasil('Terima kasih! Ulasan Anda berhasil ditambahkan.');
 }

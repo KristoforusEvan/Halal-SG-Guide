@@ -72,6 +72,10 @@ function tampilKartu(daftar) {
                 var img = document.createElement('img');
                 img.setAttribute('src', 'img/' + t.foto);
                 img.setAttribute('alt', t.nama);
+                img.onerror = function () {
+                    this.onerror = null;
+                    this.setAttribute('src', 'img/bg-singapore.jpg');
+                };
                 gambar.appendChild(img);
             }
             kartu.appendChild(gambar);

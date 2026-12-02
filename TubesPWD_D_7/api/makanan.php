@@ -44,10 +44,10 @@ if ($aksi === 'simpan') {
     if ($nama_tempat === '' || $status_halal === '' || $catatan === '') {
         gagal('Harap lengkapi semua data kuliner halal.');
     }
-    if (strlen($nama_tempat) > 100) {
+    if (panjangTeks($nama_tempat) > 100) {
         gagal('Nama tempat maksimal 100 karakter.');
     }
-    if (strlen($catatan) > 255) {
+    if (panjangTeks($catatan) > 255) {
         gagal('Catatan maksimal 255 karakter.');
     }
     if (!in_array($status_halal, $daftarStatus, true)) {

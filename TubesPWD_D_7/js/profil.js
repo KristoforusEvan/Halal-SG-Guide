@@ -24,13 +24,19 @@ document.addEventListener('DOMContentLoaded', async function () {
         return;
     }
 
+    var previewFoto = document.getElementById('previewFotoProfil');
+    previewFoto.onerror = function () {
+        this.onerror = null;
+        this.setAttribute('src', 'img/bg-singapore.jpg');
+    };
+
     await muatProfil();
 
     var inputFoto = document.getElementById('foto_profil');
     inputFoto.addEventListener('change', function () {
         if (inputFoto.files && inputFoto.files[0]) {
             var urlSementara = URL.createObjectURL(inputFoto.files[0]);
-            document.getElementById('previewFotoProfil').setAttribute('src', urlSementara);
+            previewFoto.setAttribute('src', urlSementara);
         }
     });
 
@@ -45,6 +51,11 @@ document.addEventListener('DOMContentLoaded', async function () {
             }
         }
 
+        var tombolSubmit = this.querySelector('input[type="submit"]');
+        if (tombolSubmit) {
+            tombolSubmit.disabled = true;
+        }
+
         var formData = new FormData();
         formData.append('username', document.getElementById('username').value.trim());
         formData.append('email', document.getElementById('email').value.trim());
@@ -56,6 +67,11 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
 
         var hasil = await panggilApi('api/profil.php', formData);
+
+        if (tombolSubmit) {
+            tombolSubmit.disabled = false;
+        }
+
         if (sesiHabis(hasil)) {
             return;
         }
@@ -64,7 +80,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         if (hasil.sukses) {
             inputFoto.value = '';
             if (hasil.foto) {
-                document.getElementById('previewFotoProfil').setAttribute('src', 'img/' + hasil.foto + '?t=' + Date.now());
+                previewFoto.setAttribute('src', 'img/' + hasil.foto + '?t=' + Date.now());
             }
         }
     });

@@ -5,10 +5,10 @@
 <head>
     <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
     <title>Jadwal Masjid &amp; Ibadah - Halal SG Guide</title>
-    <link rel="stylesheet" type="text/css" href="css/style.css?v=10" />
-    <script type="text/javascript" src="js/umum.js?v=10"></script>
-    <script type="text/javascript" src="js/validasi.js?v=10"></script>
-    <script type="text/javascript" src="js/masjid.js?v=10"></script>
+    <link rel="stylesheet" type="text/css" href="css/style.css?v=20" />
+    <script type="text/javascript" src="js/umum.js?v=20"></script>
+    <script type="text/javascript" src="js/validasi.js?v=20"></script>
+    <script type="text/javascript" src="js/masjid.js?v=20"></script>
 </head>
 <body>
     <div id="header">
@@ -49,18 +49,20 @@
         </div>
 
         <h2>Daftar Rencana Kunjungan Masjid Anda</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Nama Masjid</th>
-                    <th>Waktu Sholat</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <!-- Baris tabel digambar oleh masjid.js -->
-            <tbody id="isiTabel"></tbody>
-        </table>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Masjid</th>
+                        <th>Waktu Sholat</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <!-- Baris tabel digambar oleh masjid.js -->
+                <tbody id="isiTabel"></tbody>
+            </table>
+        </div>
         <p><strong>Jumlah jadwal masjid:</strong> <span id="jumlah">0</span></p>
     </div>
 </body>

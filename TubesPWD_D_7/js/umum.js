@@ -81,6 +81,9 @@ function tampilPesan(isi, tipe) {
 
 async function ambilSesi() {
     var hasil = await panggilApi('api/session.php');
+    if (hasil.kode === 0) {
+        return { offline: true, pesan: hasil.pesan };
+    }
     if (hasil.sukses && hasil.login) {
         return hasil;
     }
@@ -103,7 +106,7 @@ function bangunNavbar(sesi) {
     kosongkan(nav);
     tambahLink(nav, 'Homepage', 'index.xhtml');
 
-    if (sesi) {
+    if (sesi && !sesi.offline) {
         if (sesi.role === 'admin') {
             tambahLink(nav, 'Dashboard Admin', 'admin.xhtml');
         } else {
@@ -122,11 +125,16 @@ function bangunNavbar(sesi) {
         tambahLink(nav, 'Daftar', 'register.xhtml');
     }
 
-    bangunFooter();
+    bangunFooter(sesi);
 }
 
 async function siapkanHalaman(aturan) {
     var sesi = await ambilSesi();
+    if (sesi && sesi.offline) {
+        bangunNavbar(null);
+        tampilPesan(sesi.pesan, 'error');
+        return null;
+    }
     if (aturan === 'privat' && !sesi) {
         window.location.replace('login.xhtml');
         return null;
@@ -177,8 +185,7 @@ function pasangScrollProgress() {
     perbaruiProgress();
 }
 
-
-function bangunFooter() {
+function bangunFooter(sesi) {
     if (document.getElementById('footerPortal')) {
         return;
     }
@@ -187,7 +194,6 @@ function bangunFooter() {
     footer.setAttribute('id', 'footerPortal');
 
     var container = buatElemen('div', '', 'footer-container');
-
     var mainGrid = buatElemen('div', '', 'footer-columns');
 
     var colBrand = buatElemen('div', '', 'footer-col-brand');
@@ -201,12 +207,21 @@ function bangunFooter() {
     var colNav = buatElemen('div', '', 'footer-col-links');
     colNav.appendChild(buatElemen('h4', 'Jelajahi'));
     var ulNav = document.createElement('ul');
-    var menuNav = [
-        { teks: 'Beranda Katalog', href: 'index.xhtml' },
-        { teks: 'Rencana Kuliner', href: 'makanan.xhtml' },
-        { teks: 'Jadwal Masjid', href: 'masjid.xhtml' },
-        { teks: 'Profil Akun', href: 'profil.xhtml' }
-    ];
+
+    var menuNav = [{ teks: 'Beranda Katalog', href: 'index.xhtml' }];
+    if (sesi && !sesi.offline) {
+        if (sesi.role === 'admin') {
+            menuNav.push({ teks: 'Dashboard Admin', href: 'admin.xhtml' });
+        } else {
+            menuNav.push({ teks: 'Rencana Kuliner', href: 'makanan.xhtml' });
+            menuNav.push({ teks: 'Jadwal Masjid', href: 'masjid.xhtml' });
+        }
+        menuNav.push({ teks: 'Profil Akun', href: 'profil.xhtml' });
+    } else {
+        menuNav.push({ teks: 'Login Akun', href: 'login.xhtml' });
+        menuNav.push({ teks: 'Daftar Akun', href: 'register.xhtml' });
+    }
+
     for (var j = 0; j < menuNav.length; j++) {
         var li = document.createElement('li');
         var a = buatElemen('a', menuNav[j].teks);

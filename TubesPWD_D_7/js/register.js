@@ -63,10 +63,18 @@ document.addEventListener('DOMContentLoaded', async function () {
             return;
         }
 
+        var tombolSubmit = this.querySelector('input[type="submit"]');
+        if (tombolSubmit) {
+            tombolSubmit.disabled = true;
+        }
+
         await cekKetersediaanUsername();
         await cekKetersediaanEmail();
 
         if (!usernameTersedia || !emailTersedia) {
+            if (tombolSubmit) {
+                tombolSubmit.disabled = false;
+            }
             tampilPesan('Silakan gunakan username dan email yang masih tersedia.', 'error');
             return;
         }
@@ -76,6 +84,10 @@ document.addEventListener('DOMContentLoaded', async function () {
             email: inputEmail.value.trim(),
             password: document.getElementById('password').value
         });
+
+        if (tombolSubmit) {
+            tombolSubmit.disabled = false;
+        }
 
         if (hasil.sukses) {
             tampilPesan(hasil.pesan, 'sukses');

@@ -1,10 +1,15 @@
 var timerSlide = null;
+var timerFade = null;
 
 function buatCarouselGambar(wadah, daftarFoto, namaTempat) {
     kosongkan(wadah);
     if (timerSlide) {
         clearInterval(timerSlide);
         timerSlide = null;
+    }
+    if (timerFade) {
+        clearTimeout(timerFade);
+        timerFade = null;
     }
 
     var daftar = (Array.isArray(daftarFoto) && daftarFoto.length > 0) ? daftarFoto : ['bg-singapore.jpg'];
@@ -16,6 +21,10 @@ function buatCarouselGambar(wadah, daftarFoto, namaTempat) {
     img.setAttribute('src', 'img/' + daftar[0]);
     img.setAttribute('alt', namaTempat);
     img.className = 'carousel-img';
+    img.onerror = function () {
+        this.onerror = null;
+        this.setAttribute('src', 'img/bg-singapore.jpg');
+    };
     wrap.appendChild(img);
 
     if (daftar.length <= 1) {
@@ -57,11 +66,16 @@ function buatCarouselGambar(wadah, daftarFoto, namaTempat) {
 
     function pindahSlide(tujuan) {
         indeksAktif = (tujuan + daftar.length) % daftar.length;
+        if (timerFade) {
+            clearTimeout(timerFade);
+            timerFade = null;
+        }
         img.classList.add('fading');
-        setTimeout(function () {
+        timerFade = setTimeout(function () {
             img.setAttribute('src', 'img/' + daftar[indeksAktif]);
             img.setAttribute('alt', namaTempat + ' (' + (indeksAktif + 1) + ')');
             img.classList.remove('fading');
+            timerFade = null;
         }, 140);
 
         counter.textContent = (indeksAktif + 1) + ' / ' + daftar.length;
@@ -248,11 +262,20 @@ document.addEventListener('DOMContentLoaded', async function () {
     document.getElementById('kartuDetail').classList.remove('sembunyi');
     document.getElementById('bagianUlasan').classList.remove('sembunyi');
 
+    var inputKomentar = document.getElementById('komentar');
+    var inputRating = document.getElementById('rating');
+    inputKomentar.addEventListener('input', function () {
+        tampilPesanUlasan('', '');
+    });
+    inputRating.addEventListener('change', function () {
+        tampilPesanUlasan('', '');
+    });
+
     document.getElementById('formUlasan').addEventListener('submit', async function (e) {
         e.preventDefault();
 
-        var komentar = document.getElementById('komentar').value.trim();
-        var rating = document.getElementById('rating').value;
+        var komentar = inputKomentar.value.trim();
+        var rating = inputRating.value;
 
         if (komentar === '') {
             tampilPesanUlasan('Komentar ulasan wajib diisi.', 'error');
@@ -263,12 +286,21 @@ document.addEventListener('DOMContentLoaded', async function () {
             return;
         }
 
+        var tombolKirim = this.querySelector('input[type="submit"]');
+        if (tombolKirim) {
+            tombolKirim.disabled = true;
+        }
+
         var hasilKirim = await panggilApi('api/ulasan.php', {
             aksi: 'tambah',
             tempat_id: id,
             rating: rating,
             komentar: komentar
         });
+
+        if (tombolKirim) {
+            tombolKirim.disabled = false;
+        }
 
         if (sesiHabis(hasilKirim)) {
             return;

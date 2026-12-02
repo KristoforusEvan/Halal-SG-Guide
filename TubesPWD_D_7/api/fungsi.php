@@ -1,5 +1,5 @@
 <?php
-define('MODE_DEBUG', true);
+define('MODE_DEBUG', false);
 
 ini_set('display_errors', '0');
 
@@ -74,6 +74,14 @@ function ambilPassword()
     return '';
 }
 
+function panjangTeks($teks)
+{
+    if (function_exists('mb_strlen')) {
+        return mb_strlen($teks, 'UTF-8');
+    }
+    return strlen($teks);
+}
+
 function validasiNama($nama)
 {
     if ($nama === '') {
@@ -82,7 +90,7 @@ function validasiNama($nama)
     if (!preg_match('/^[a-zA-Z ]+$/', $nama)) {
         return 'Nama lengkap hanya boleh berisi huruf dan spasi.';
     }
-    if (strlen($nama) > 100) {
+    if (panjangTeks($nama) > 100) {
         return 'Nama lengkap maksimal 100 karakter.';
     }
     return '';
@@ -96,7 +104,7 @@ function validasiEmail($email)
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return 'Format email tidak valid (contoh: nama@gmail.com).';
     }
-    if (strlen($email) > 100) {
+    if (panjangTeks($email) > 100) {
         return 'Email maksimal 100 karakter.';
     }
     return '';
@@ -107,10 +115,10 @@ function validasiPassword($password)
     if ($password === '') {
         return 'Password wajib diisi.';
     }
-    if (strlen($password) < 8) {
+    if (panjangTeks($password) < 8) {
         return 'Password minimal 8 karakter.';
     }
-    if (strlen($password) > 72) {
+    if (panjangTeks($password) > 72) {
         return 'Password maksimal 72 karakter.';
     }
     return '';
@@ -129,7 +137,7 @@ function validasiUsername($username)
 
 function validasiAsalKota($kota)
 {
-    if (strlen($kota) > 100) {
+    if (panjangTeks($kota) > 100) {
         return 'Asal kota maksimal 100 karakter.';
     }
     return '';

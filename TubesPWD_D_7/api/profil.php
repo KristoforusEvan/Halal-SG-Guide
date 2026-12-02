@@ -22,18 +22,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 wajibPost();
 
 $username = ambilPost('username');
-$email    = ambilPost('email');
+$email    = strtolower(ambilPost('email'));
 $nama     = ambilPost('nama');
 $asalKota = ambilPost('asal_kota');
 
-if (!preg_match('/^[a-zA-Z0-9_]{3,30}$/', $username)) {
-    gagal('Username harus 3-30 karakter (huruf, angka, atau underscore).');
+$errUser = validasiUsername($username);
+if ($errUser !== '') {
+    gagal($errUser);
 }
-if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
-    gagal('Format email tidak valid.');
+$errEmail = validasiEmail($email);
+if ($errEmail !== '') {
+    gagal($errEmail);
 }
-if (strlen($nama) > 100 || strlen($asalKota) > 100) {
-    gagal('Nama lengkap dan asal kota maksimal 100 karakter.');
+$errNama = validasiNama($nama);
+if ($errNama !== '') {
+    gagal($errNama);
+}
+$errKota = validasiAsalKota($asalKota);
+if ($errKota !== '') {
+    gagal($errKota);
 }
 
 $qLama = mysqli_prepare($conn, 'SELECT foto_profil FROM users WHERE id = ?');
@@ -99,4 +106,7 @@ mysqli_stmt_bind_param($upd, 'sssssi', $username, $email, $nama, $asalKota, $fot
 mysqli_stmt_execute($upd);
 
 $_SESSION['username'] = $username;
+$_SESSION['email']    = $email;
+$_SESSION['nama']     = ($nama !== '') ? $nama : $username;
+
 berhasil('Profil berhasil diperbarui!', array('foto' => $fotoAktif));

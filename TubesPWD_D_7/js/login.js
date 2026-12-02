@@ -10,10 +10,19 @@ document.addEventListener('DOMContentLoaded', async function () {
             return;
         }
 
+        var tombolSubmit = this.querySelector('input[type="submit"]');
+        if (tombolSubmit) {
+            tombolSubmit.disabled = true;
+        }
+
         var hasil = await panggilApi('api/login.php', {
             email: document.getElementById('email').value.trim(),
             password: document.getElementById('password').value
         });
+
+        if (tombolSubmit) {
+            tombolSubmit.disabled = false;
+        }
 
         if (hasil.sukses) {
             if (hasil.role === 'admin') {
