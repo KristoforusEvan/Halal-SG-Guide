@@ -1,5 +1,5 @@
-var usernameTersedia = true;
-var emailTersedia = true;
+var usernameTersedia = false;
+var emailTersedia = false;
 
 function tampilStatusInput(idElemen, teks, tersedia) {
     var el = document.getElementById(idElemen);
@@ -12,29 +12,33 @@ function tampilStatusInput(idElemen, teks, tersedia) {
 
 async function cekKetersediaanUsername() {
     var username = document.getElementById('username').value.trim();
-    if (username === '') {
-        usernameTersedia = true;
+    if (username === '' || !POLA_USERNAME.test(username)) {
+        usernameTersedia = false;
         tampilStatusInput('statusUsername', '', true);
         return;
     }
     var hasil = await panggilApi('api/cek_akun.php?username=' + encodeURIComponent(username));
     if (hasil.sukses) {
-        usernameTersedia = hasil.tersedia;
-        tampilStatusInput('statusUsername', hasil.pesan, hasil.tersedia);
+        usernameTersedia = Boolean(hasil.tersedia);
+        tampilStatusInput('statusUsername', hasil.pesan, usernameTersedia);
+    } else {
+        usernameTersedia = false;
     }
 }
 
 async function cekKetersediaanEmail() {
     var email = document.getElementById('email').value.trim().toLowerCase();
-    if (email === '') {
-        emailTersedia = true;
+    if (email === '' || !POLA_EMAIL.test(email)) {
+        emailTersedia = false;
         tampilStatusInput('statusEmail', '', true);
         return;
     }
     var hasil = await panggilApi('api/cek_akun.php?email=' + encodeURIComponent(email));
     if (hasil.sukses) {
-        emailTersedia = hasil.tersedia;
-        tampilStatusInput('statusEmail', hasil.pesan, hasil.tersedia);
+        emailTersedia = Boolean(hasil.tersedia);
+        tampilStatusInput('statusEmail', hasil.pesan, emailTersedia);
+    } else {
+        emailTersedia = false;
     }
 }
 
@@ -48,9 +52,11 @@ document.addEventListener('DOMContentLoaded', async function () {
     inputEmail.addEventListener('blur', cekKetersediaanEmail);
 
     inputUsername.addEventListener('input', function () {
+        usernameTersedia = false;
         tampilStatusInput('statusUsername', '', true);
     });
     inputEmail.addEventListener('input', function () {
+        emailTersedia = false;
         tampilStatusInput('statusEmail', '', true);
     });
 
@@ -81,7 +87,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
         var hasil = await panggilApi('api/register.php', {
             username: inputUsername.value.trim(),
-            email: inputEmail.value.trim(),
+            email: inputEmail.value.trim().toLowerCase(),
             password: document.getElementById('password').value
         });
 
@@ -92,6 +98,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         if (hasil.sukses) {
             tampilPesan(hasil.pesan, 'sukses');
             document.getElementById('formRegister').reset();
+            usernameTersedia = false;
+            emailTersedia = false;
             tampilStatusInput('statusUsername', '', true);
             tampilStatusInput('statusEmail', '', true);
             setTimeout(function () {
